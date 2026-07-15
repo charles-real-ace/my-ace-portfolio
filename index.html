@@ -30,6 +30,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js">
+    </script>
 
     <!-- ========================================== -->
     <!-- Core Styling (Embedded CSS)               -->
@@ -1131,11 +1134,10 @@
             <div class="glass-card contact-card">
                 <form id="contact-form" action="https://formsubmit.co/charlesofori005@gmail.com" method="POST" novalidate>
                     <input type="hidden" name="_subject" value="Portfolio Inquiry">
+                    <input type="hidden" name="_next" value="https://charles-real-ace.github.io/my-ace-portfolio/?submitted=true">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_autoresponse" value="Thanks for reaching out! I have received your message and will reply as soon as possible.">
-                    <input type="hidden" name="_replyto" value="email">
-                    <input type="hidden" name="_next" id="form-next" value="">
+                    <input type="hidden" name="_honey" value="">
                     <!-- Form Field: Name -->
                     <div class="form-group">
                         <label for="name" class="form-label">Full Name</label>
@@ -1270,6 +1272,12 @@
         const contactForm = document.getElementById('contact-form');
         const successToast = document.getElementById('success-toast');
 
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('submitted') === 'true') {
+            successToast.classList.add('show');
+            setTimeout(() => successToast.classList.remove('show'), 4000);
+        }
+
         contactForm.addEventListener('submit', (e) => {
             const nameInput = document.getElementById('name');
             const emailInput = document.getElementById('email');
@@ -1280,7 +1288,7 @@
             // Basic validation check
             [nameInput, emailInput, messageInput].forEach(input => {
                 if (!input.value.trim()) {
-                    input.style.borderColor = '#ef4444'; // Red outline on error
+                    input.style.borderColor = '#ef4444';
                     isValid = false;
                 } else {
                     input.style.borderColor = '';
@@ -1295,6 +1303,7 @@
 
             if (!isValid) {
                 e.preventDefault();
+                return;
             }
         });
 
@@ -1307,18 +1316,6 @@
                 }
             });
         });
-
-        // Add redirect back to the page with a success query string
-        const formNext = document.getElementById('form-next');
-        if (formNext) {
-            const currentUrl = window.location.href.split('?')[0];
-            formNext.value = `${currentUrl}?submitted=true`;
-        }
-
-        // Show success toast if redirected after form submission
-        if (new URLSearchParams(window.location.search).get('submitted') === 'true') {
-            successToast.classList.add('show');
-        }
     </script>
 </body>
 
