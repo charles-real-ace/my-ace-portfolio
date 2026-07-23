@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ========================================== -->
+    <!-- Document Metadata and Font Loading         -->
+    <!-- ========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Projects by Charles Nana Kofi Ofori — creative portfolio work, web design, and software experiments.">
+    <meta name="keywords" content="projects, portfolio projects, Charles Nana Kofi Ofori, creative development, web design, software experiments">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://charles-real-ace.github.io/my-ace-portfolio/projects.html">
+    <meta property="og:title" content="Projects | Charles Nana Kofi Ofori">
+    <meta property="og:description" content="Explore project highlights from Charles Nana Kofi Ofori — web interfaces, creative builds, and storytelling work.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://charles-real-ace.github.io/my-ace-portfolio/projects.html">
+    <meta property="og:image" content="https://charles-real-ace.github.io/my-ace-portfolio/twitter.png">
+    <meta property="og:site_name" content="Charles Nana Kofi Ofori">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects | Charles Nana Kofi Ofori">
+    <meta name="twitter:description"
+        content="Explore project highlights from Charles Nana Kofi Ofori — web interfaces, creative builds, and storytelling work.">
+    <meta name="twitter:image" content="https://charles-real-ace.github.io/my-ace-portfolio/twitter.png">
+    <title>Projects | Charles Nana Kofi Ofori</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f5efe9;
+            --text-color: #1f2937;
+            --text-muted: #6b7280;
+            --accent: #8b5cf6;
+            --accent-rgb: 139, 92, 246;
+            --accent-hover: #a78bfa;
+            --card-bg: rgba(255, 255, 255, 0.78);
+            --card-border: rgba(139, 92, 246, 0.15);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: rgba(255, 255, 255, 0.85);
+            --input-border: rgba(139, 92, 246, 0.18);
+            --shadow-color: rgba(139, 92, 246, 0.12);
+            --accent-gradient: linear-gradient(135deg, #8b5cf6, #6366f1);
+            --badge-bg: rgba(139, 92, 246, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(at 10% 20%, rgba(var(--accent-rgb), 0.12) 0px, transparent 55%),
+                radial-gradient(at 90% 80%, rgba(var(--accent-rgb), 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-color);
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -10px var(--shadow-color);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .hero-copy {
+            display: grid;
+            gap: 28px;
+            padding: 120px 0 50px;
+            text-align: left;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.12);
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            padding: 8px 12px;
+            border-radius: 999px;
+        }
+
+        .section-title {
+            font-size: clamp(2.4rem, 4vw, 4rem);
+            line-height: 1.05;
+        }
+
+        .section-description {
+            max-width: 700px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .project-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 32px;
+        }
+
+        .info-card {
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(139, 92, 246, 0.12);
+        }
+
+        .info-card h3 {
+            margin-bottom: 14px;
+            font-size: 1.4rem;
+        }
+
+        .info-card p,
+        .info-card ul {
+            color: var(--text-muted);
+            line-height: 1.75;
+            font-size: 0.98rem;
+        }
+
+        .info-card ul {
+            margin-top: 16px;
+            padding-left: 18px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            margin-top: 28px;
+        }
+
+        .gallery-card {
+            min-height: 160px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(139, 92, 246, 0.12);
+            display: grid;
+            place-items: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .project-card {
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(139, 92, 246, 0.12);
+        }
+
+        .project-card h3 {
+            margin-bottom: 14px;
+            font-size: 1.35rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .project-tag {
+            display: inline-flex;
+            margin-top: 18px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 999px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(139, 92, 246, 0.18);
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                justify-content: center;
+                gap: 18px;
+                padding: 16px 0;
+            }
+
+            .hero-copy {
+                text-align: center;
+                padding-top: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html#home" class="logo">
+                <span class="logo-dot"></span>
+                Charles.
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#interests">Interests</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container hero-copy">
+            <div class="section-header">
+                <span class="section-tag">Portfolio Page</span>
+                <h1 class="section-title">Project highlights from Charles Nana Kofi Ofori</h1>
+                <p class="section-description">A curated collection of work that blends web craftsmanship, creative storytelling,
+                    and practical software experiments. Each project reflects a focus on clean interfaces, strong
+                    narrative, and meaningful results.</p>
+            </div>
+            <a href="index.html#contact" class="btn-link">Contact me about a project</a>
+        </section>
+
+        <section class="container">
+            <div class="section-header">
+                <span class="section-tag">More About Me</span>
+                <h2 class="section-title">Add your story, experience, and work samples</h2>
+                <p class="section-description">Use this section to expand on your background, describe your experience,
+                    display image examples, and add more finished work later.</p>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>About Me</h3>
+                    <p>Write a short personal introduction here, such as your creative focus, study path, and what makes
+                        your work unique. This is a flexible area for details you'd like visitors to read first.</p>
+                </article>
+
+                <article class="info-card">
+                    <h3>Experience</h3>
+                    <p>Describe your roles, education, and practical experience. Focus on the skills and projects
+                        that show how you solve problems and deliver results.</p>
+                    <ul>
+                        <li>Example: B.Sc. Computer Science at University of Cape Coast</li>
+                        <li>Example: Web design, storytelling, user-focused interfaces</li>
+                        <li>Example: Creative collaboration and self-directed learning</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <h3>Works & Images</h3>
+                    <p>Swap these placeholders for your actual work samples, screenshots, or designs when you are ready.
+                        The gallery below is already prepared for image additions.</p>
+                </article>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card">Image 1</div>
+                <div class="gallery-card">Image 2</div>
+                <div class="gallery-card">Image 3</div>
+            </div>
+        </section>
+
+        <section class="container project-grid">
+            <article class="project-card">
+                <h3>Portfolio Refresh</h3>
+                <p>A polished personal website built with responsive glassmorphism styling, local icons, and
+                    an integrated contact workflow for sending messages directly to email.</p>
+                <span class="project-tag">Web Design</span>
+            </article>
+
+            <article class="project-card">
+                <h3>Creative Storytelling Page</h3>
+                <p>A narrative-driven section that highlights academic growth, music influences, and the journey of
+                    a computer science student with a creative edge.</p>
+                <span class="project-tag">Content Strategy</span>
+            </article>
+
+            <article class="project-card">
+                <h3>Interaction & Hosting</h3>
+                <p>An accessible single-page experience with navigation anchors, form validation, and GitHub-hosted
+                    deployment ready for public sharing.</p>
+                <span class="project-tag">Deployment</span>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <span class="footer-brand">Charles.</span>
+            <p>© 2026 Charles Nana Kofi Ofori. Built with HTML, CSS, and a passion for creativity.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
